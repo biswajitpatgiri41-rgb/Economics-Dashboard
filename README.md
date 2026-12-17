@@ -1,45 +1,84 @@
-# Economics-Dashboard
-Advanced Economics Indicator Dashboard built with Streamlit &amp; Plotly
+# Economics Indicator Dashboard
 
+An interactive Streamlit dashboard for exploring macroeconomic indicators across countries and years. The application visualizes GDP, inflation, unemployment, and interest-rate trends using interactive Plotly charts.
 
-# 💹 Economics Indicator Dashboard
+## Preview
 
-An **interactive and advanced Economics Indicator Dashboard** built with **Python, Streamlit, and Plotly**, designed to visualize key economic metrics across countries and years.  
+The repository includes dashboard screenshots in [Economics_Dashboard](./Economics_Dashboard/).
 
-This project allows users to explore economic trends, compare multiple indicators, and gain insights into GDP, Inflation, Unemployment, and Interest Rates in an interactive, user-friendly dashboard. It’s suitable for learning, analysis, and showcasing in a portfolio or resume.  
+## Features
 
----
+- Filter the dataset by country and year range.
+- Select economic indicators to compare.
+- Display latest-period KPI summaries for the selected countries.
+- Explore country-level time-series trends with interactive line charts.
+- Compare average indicator profiles with a radar chart.
+- Use a dark Plotly theme for interactive exploration.
 
-## **Features**
+## Technology
 
-- **Universal CSV Support:** Upload any CSV with `Country`, `Year`, and numeric indicators. The dashboard adapts automatically.  
-- **Interactive Sidebar Filters:**  
-  - Select one or more countries  
-  - Choose multiple economic indicators  
-  - Filter data by year range  
-- **Dynamic KPIs:** Display the latest average values for selected indicators.  
-- **Line Charts:** Track trends of indicators across years for multiple countries.  
-- **Radar Chart:** Compare multiple indicators across selected countries.  
-- **Modern, Futuristic Design:**  
-  - Dark theme  
-  - Interactive Plotly charts  
-  - Responsive layout  
+- **Python** — application logic
+- **Streamlit** — interactive dashboard interface
+- **Pandas** — tabular data loading and filtering
+- **Plotly Express / Graph Objects** — interactive visualizations
 
----
+## Repository structure
 
-## **Technologies Used**
+```text
+Economics-Dashboard/
+├── Economics_Dashboard/
+│   ├── app.py
+│   ├── dataSet.csv
+│   └── screenshots/
+└── README.md
+```
 
-- **Python** – Programming language  
-- **Streamlit** – Interactive web dashboard  
-- **Plotly** – Advanced and interactive charts  
-- **Pandas** – Data manipulation and filtering  
+The screenshots directory currently contains the project's dashboard images.
 
----
+## Run locally
 
-## **How to Run**
-
-1. Clone or download this repository.  
-2. Install required packages:
+Python 3.10+ is recommended.
 
 ```bash
-pip install streamlit pandas plotly
+git clone https://github.com/biswajitpatgiri41-rgb/Economics-Dashboard.git
+cd Economics-Dashboard
+python -m venv .venv
+```
+
+Activate the environment, then install the application dependencies:
+
+**Windows PowerShell**
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install streamlit pandas plotly
+streamlit run Economics_Dashboard/app.py
+```
+
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+python -m pip install streamlit pandas plotly
+streamlit run Economics_Dashboard/app.py
+```
+
+The app expects the dataset at `Economics_Dashboard/dataSet.csv`. Keep the CSV column names compatible with the application: `Country`, `Year`, `GDP`, `Inflation`, `Unemployment`, and `Interest_Rate`.
+
+## Interpretation notes
+
+The dashboard displays descriptive summaries and visual comparisons. It does not establish causal relationships between economic indicators. Check the source, units, definitions, and coverage of any dataset before drawing conclusions.
+
+## Roadmap
+
+- Add data-source citations and dataset metadata.
+- Add missing-value and data-quality reporting.
+- Improve handling of empty country/indicator selections.
+- Add automated tests for data loading and transformations.
+- Add deployment instructions and a hosted demo.
+
+## Contributing
+
+Issues and pull requests are welcome. Please describe the change, provide steps to reproduce bugs, and include screenshots for UI changes.
+
+## License
+
+No license is currently declared. All rights remain with the repository owner unless a license is added.
